@@ -308,3 +308,31 @@ yarn dev      # tsc --watch — incremental compilation
    scaffold configuration
 7. If extracting from GitLab, follow the "How to extract from GitLab AI
    configuration" workflow above
+
+---
+
+## After making changes
+
+After any change to the project (code, templates, config, dependencies), the
+agent MUST check whether **this file (AGENTS.md)** needs updating:
+
+### Checklist
+
+- [ ] **New files added?** Add them to the Project Structure diagram at the top
+- [ ] **New dependencies added?** Update the Dependency management table
+- [ ] **Architecture changed?** Update the Architecture overview section
+- [ ] **Extraction workflow changed?** Update the "How to extract from GitLab AI
+      configuration" section
+- [ ] **New commands needed?** Update the allowed bash permissions in
+      `opencode.json`
+- [ ] **Test setup changed?** Update the Testing section
+- [ ] **OpenCode docs links changed?** Update the OpenCode documentation
+      references table
+
+### Before committing
+
+1. Re-read the updated AGENTS.md to verify it still accurately describes the
+   project
+2. If you made changes that affect how future agents should work, document
+   those changes here first
+3. Commit AGENTS.md alongside any other changes it describes
