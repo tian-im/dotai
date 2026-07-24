@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "@dotai/opencode-coding-principles"
+  ],
+  "instructions": [
+    ".ai/**/*.md",
+    "AGENTS.md"
+  ],
+  "default_agent": "plan",
+  "permission": {
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git status*": "allow",
+      "yarn install": "allow",
+      "yarn build": "allow",
+      "yarn dev": "allow",
+      "yarn upgrade": "allow",
+      "yarn tsc*": "allow",
+      "npm view *": "allow",
+      "./node_modules/.bin/tsc*": "allow",
+      "grep *": "allow"
+    }
+  },
+  "agent": {
+    "code-reviewer": {
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "planner": {
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    }
+  }
+}

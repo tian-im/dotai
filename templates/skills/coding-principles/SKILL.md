@@ -1,0 +1,50 @@
+---
+name: coding-principles
+description: "MUST USE before planning, implementing, refactoring, OR reviewing any code changes. Load domain-specific coding principles relevant to your task. Triggers: review, reviewing, plan, planning, implement, implementing, refactor, refactoring, PR review, code review, design, architecture."
+---
+
+# Load Project Principles
+
+Evaluate ALL groups below and load the principles from EVERY group that applies
+to your task. Most tasks span multiple groups (e.g., a backend API change may
+need API Design, Security, and Testing principles). DO NOT stop after the
+first group.
+
+---
+
+**Workflow:**
+- **Git, commits, or branches**: Read .ai/git.md
+- **Code review or giving feedback**: Read .ai/code-review.md
+- **Pull requests or merge requests**: Read .ai/pull-requests.md
+
+**Security:**
+- **Secure coding, vulnerabilities, authentication, data protection**: Read .ai/security.md
+
+**Testing:**
+- **Testing patterns, best practices, test types**: Read .ai/testing.md
+
+**Documentation:**
+- **Documentation style, completeness, changelogs**: Read .ai/documentation.md
+
+**API Design:**
+- **REST or GraphQL API design and conventions**: Read .ai/api-design.md
+
+**Performance:**
+- **Performance, scalability, optimisation**: Read .ai/performance.md
+
+**Feature Flags:**
+- **Feature flag usage and lifecycle**: Read .ai/feature-flags.md
+
+---
+
+**Language-specific skills:**
+
+If a language-specific skill is available (loaded as a separate skill by the
+opencode agent), also load it when working in that language:
+
+- **Ruby / Rails**: Use skill `ruby` for Ruby and Rails patterns
+- **TypeScript / JavaScript**: Use skill `typescript` for TS/JS patterns
+- **Python**: Use skill `python` for Python patterns
+- **Go**: Use skill `go` for Go patterns
+
+The agent will automatically suggest loading the relevant language skill.

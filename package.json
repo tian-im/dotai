@@ -1,0 +1,47 @@
+{
+  "name": "@dotai/opencode-coding-principles",
+  "version": "0.1.0",
+  "description": "Generic coding principles plugin for opencode — git workflow, code review, security, testing, documentation, API design, and more. Extracted from proven patterns and adaptable to any project.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "opencode-coding-principles": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./setup": "./dist/setup.js"
+  },
+  "files": [
+    "dist/",
+    "templates/",
+    "language/"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "opencode",
+    "plugin",
+    "coding-principles",
+    "code-review",
+    "agents"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.18.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@vitest/coverage-v8": "^4.1.10",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
