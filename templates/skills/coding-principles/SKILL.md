@@ -43,6 +43,13 @@ design, testing) carry it out.
 
 **Performance:**
 - **Performance, scalability, optimisation**: Read .ai/performance.md
+- **React performance, waterfalls, bundle size, re-renders**: Read .ai/react-performance.md
+
+**React / Component Architecture:**
+- **Component composition, compound components, React 19 patterns**: Read .ai/component-architecture.md
+
+**Accessibility & UI:**
+- **Accessibility, focus states, forms, typography, dark mode, i18n**: Read .ai/accessibility.md
 
 **Feature Flags:**
 - **Feature flag usage and lifecycle**: Read .ai/feature-flags.md

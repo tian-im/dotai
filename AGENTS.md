@@ -34,6 +34,9 @@ dotai/
 │   │   ├── documentation.md
 │   │   ├── api-design.md
 │   │   ├── performance.md
+│   │   ├── react-performance.md    # React/Next.js performance optimization (Vercel)
+│   │   ├── component-architecture.md # Component composition + React 19 patterns (Vercel)
+│   │   ├── accessibility.md         # Accessibility & web interface guidelines (Vercel)
 │   │   ├── feature-flags.md
 │   │   ├── principles/        # Domain-specific distilled principles
 │   │   │   ├── README.md
@@ -288,10 +291,132 @@ whether to adopt them in dotai's files.
 
 ---
 
+## How to extract from Vercel agent skills
+
+Several of this plugin's `.ai/` templates (react-performance, component-architecture,
+accessibility) are adapted from **[vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills)**,
+Vercel's official collection of agent skills maintained by Vercel Engineering.
+
+### Step 1: Identify Vercel skills to monitor
+
+| Source | What to look for |
+|--------|-----------------|
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Skill directories under `skills/` — each contains a `SKILL.md` with rules |
+| [web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) | Standalone audit guidelines referenced by web-design-guidelines skill |
+
+Key skills currently adapted into dotai:
+
+| Vercel skill | dotai file |
+|--------------|------------|
+| `react-best-practices` | `react-performance.md` — 70 rules across 8 priority categories |
+| `composition-patterns` | `component-architecture.md` — compound components, state lifting, React 19 |
+| `web-design-guidelines` | `accessibility.md` — 100+ audit rules for accessible web UIs |
+
+Other Vercel skills not yet adapted (evaluate when they add value):
+
+| Vercel skill | Notes |
+|--------------|-------|
+| `react-view-transitions` | Niche — React View Transition API patterns |
+| `writing-guidelines` | Vercel-specific voice rules; could inform documentation.md |
+| `react-native-skills` | Niche — React Native/Expo patterns |
+
+### Step 2: Fetch and diff
+
+```bash
+# Clone or fetch the latest Vercel agent skills
+git clone https://github.com/vercel-labs/agent-skills.git /tmp/vercel-skills
+
+# Or if already cloned, pull latest
+cd /tmp/vercel-skills && git pull origin main
+
+# Compare with what we have
+ls skills/react-best-practices/rules/   # Individual rule files
+```
+
+### Step 3: Map Vercel conventions to generic principles
+
+Vercel skills are tailored to Vercel's ecosystem. When extracting, **generalize** them:
+
+| Vercel-specific | Generic equivalent |
+|-----------------|-------------------|
+| References to Next.js-specific APIs (`next/dynamic`, `next/link`) | Keep as concrete examples but note alternatives exist |
+| Vercel deployment patterns | Omit or move to a platform-specific note |
+| `@vercel/` package references | Replace with framework-agnostic alternatives |
+| Vercel writing handbook voice rules | Omit — too specific to Vercel's brand voice |
+
+**Rule of thumb**: Extract the *performance patterns* and *component design methodology*,
+not the Vercel-specific tooling or infrastructure.
+
+### Step 4: Update template files
+
+1. **Create or edit the relevant file** in `templates/dot-ai/`
+2. **Update the routing skill** at `templates/skills/coding-principles/SKILL.md`
+3. **Update the plugin index** at `src/index.ts` (add entries to `allPrinciples`)
+4. **Update the setup script** at `src/setup.ts` (add to `AI_FILES` array)
+5. **Update this AGENTS.md** if the extraction strategy changes
+
+### Step 5: Verify consistency
+
+- All `.ai/` files should be referenced in `src/setup.ts:AI_FILES`
+- All `.ai/` files should have a corresponding entry in `src/index.ts:allPrinciples`
+- The routing skill should list all available `.ai/` files
+
+---
+
+## Recommended companion: frap129/opencode-rules
+
+**[frap129/opencode-rules](https://github.com/frap129/opencode-rules)** is a
+lightweight OpenCode plugin that dynamically injects markdown rule files into
+AI agent system prompts. It complements this plugin by providing **conditional,
+context-aware rule injection**.
+
+### How they work together
+
+| Layer | dotai (this plugin) | opencode-rules (companion) |
+|-------|-------------------|---------------------------|
+| **Rule delivery** | Static `.ai/` files loaded via `instructions` array + routing skill | Dynamic injection via plugin hooks at runtime |
+| **Conditionality** | All rules in context; skill routes agent to relevant files | Rules filtered by file globs, keywords, tools, env |
+| **Scope** | Project-level, scaffolded by `setup` CLI | Both global (`~/.config/`) and per-project (`.opencode/rules/`) |
+| **Content** | Rich methodology files (TDD, debugging, verification) | Simple rule snippets (standards, conventions, style) |
+
+### When to use opencode-rules alongside dotai
+
+- **dotai** provides the rich methodology files (debugging.md, testing.md, etc.)
+  that the agent should always be aware of.
+- **opencode-rules** provides contextual snippets (e.g., "always use this naming
+  convention for TypeScript files") that should only appear when editing
+  matching files.
+
+### Installation
+
+```bash
+# Install dotai (provides methodology)
+npx opencode-coding-principles setup
+
+# Also install opencode-rules for dynamic, project-specific rules
+opencode plugin opencode-rules@latest --global
+```
+
+### Example: dotai + opencode-rules working together
+
+```json
+{
+  "plugin": [
+    "@dotai/opencode-coding-principles",
+    "opencode-rules@latest"
+  ],
+  "instructions": [
+    ".ai/**/*.md"
+  ]
+}
+```
+
+---
+
 ## Source selection guide
 
 When deciding whether to extract from GitLab AI configuration vs. Superpowers
-for a new principle:
+vs. Vercel agent skills for a new principle:
 
 | Question | Source |
 |----------|--------|
@@ -299,6 +424,9 @@ for a new principle:
 | Does it cover a *development methodology* (debugging, planning, TDD)? | **Superpowers** — Superpowers is a workflow/methodology system |
 | Does it cover a *review process*? | **Both** — GitLab for PR workflow principles, Superpowers for review reception and TDD review methodology |
 | Is it a *structural pattern* (Iron Laws, rationalization tables)? | **Superpowers** — these are Superpowers' innovations |
+| Does it cover *React/component performance* (waterfalls, bundle size, composition)? | **Vercel** — Vercel Engineering maintains comprehensive React/Next.js performance rules |
+| Does it cover *accessibility / web UI audit* (ARIA, focus, forms, dark mode)? | **Vercel** — Vercel's web-interface-guidelines provide 100+ audit rules |
+| Does it cover *dynamic, conditional rule injection* (context-aware snippets)? | **frap129/opencode-rules** — a separate plugin for dynamic rule injection |
 
 ---
 

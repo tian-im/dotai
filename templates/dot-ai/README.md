@@ -25,7 +25,10 @@ installed by `@dotai/opencode-coding-principles`.
   testing.md               # Testing principles
   documentation.md         # Documentation guidelines
   api-design.md            # API design conventions
-  performance.md           # Performance principles
+  performance.md           # General performance principles
+  react-performance.md     # React/Next.js performance optimization
+  component-architecture.md # Component composition & React 19 patterns
+  accessibility.md         # Accessibility & web interface guidelines
   feature-flags.md         # Feature flag lifecycle
   principles/
     README.md              # How domain principles work

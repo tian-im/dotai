@@ -45,6 +45,9 @@ const AI_FILES = [
   "documentation.md",
   "api-design.md",
   "performance.md",
+  "react-performance.md",
+  "component-architecture.md",
+  "accessibility.md",
   "feature-flags.md",
   "principles/README.md",
 ];
