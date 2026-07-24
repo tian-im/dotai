@@ -20,14 +20,50 @@ This skill provides TypeScript and JavaScript-specific coding principles.
 
 ## React / Vue patterns
 
+### General
 - Keep components small and focused on a single responsibility.
-- Lift state up only as far as needed — avoid prop drilling with context
-  or a state library.
-- Use hooks (React) or composables (Vue) for reusable logic, not mixins
-  or HOCs.
-- Memoise expensive computations with `useMemo` / `computed`.
-- Use keys on list items for stable identity.
 - Co-locate styles, tests, and stories with components.
+- Prefer composition over boolean props (see `.ai/component-architecture.md`).
+- Use compound components with shared context for complex UI.
+- Children over renderX props — children are more composable and type-safe.
+
+### Performance — waterfalls (CRITICAL)
+- Use `Promise.all()` for independent async operations — don't create waterfalls.
+- Defer `await` into branches where the result is actually used.
+- Start promises early in API routes and event handlers.
+- Check cheap synchronous conditions before awaiting remote values.
+
+### Performance — bundle size (CRITICAL)
+- Import directly, avoid barrel files — barrel imports prevent tree-shaking.
+- Use dynamic imports for heavy components (`next/dynamic` or `lazy()`).
+- Defer third-party scripts to after hydration.
+- Preload on hover/focus for anticipated navigation.
+
+### Performance — server-side (HIGH)
+- Use `React.cache()` for per-request data deduplication.
+- Use bounded LRU cache for cross-request caching (not unbounded Map).
+- Minimise data passed to client components (avoid large serialised payloads).
+- Restructure to parallelise data fetching in nested components.
+
+### Performance — re-renders (MEDIUM)
+- Memoise expensive components with `React.memo`.
+- Hoist default non-primitive props outside the component for stable references.
+- Derive state during render, not in `useEffect`.
+- Use functional `setState(prev => ...)` for stable callbacks.
+- Use `startTransition` for non-urgent state updates.
+- Use `useDeferredValue` for expensive derived state.
+- Use refs for transient values that don't need re-renders.
+
+### React 19
+- `forwardRef` no longer needed — `ref` is a regular prop.
+- `use()` can read context in conditionals and early returns.
+- Use `after()` for non-blocking operations after the response.
+
+### Vue
+- Use composables for reusable logic, not mixins or HOCs.
+- Memoise expensive computations with `computed`.
+- Use keys on list items for stable identity.
+- Lift state up only as far as needed — avoid prop drilling.
 
 ## Async patterns
 

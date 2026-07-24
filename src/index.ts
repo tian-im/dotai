@@ -241,6 +241,55 @@ export const CodingPrinciplesPlugin: Plugin = async (_input) => {
               ],
             },
             {
+              name: "react-performance.md",
+              description:
+                "React performance optimization — waterfalls, bundle size, re-renders, server/client patterns, JS micro-optimizations",
+              keywords: [
+                "react",
+                "performance",
+                "waterfall",
+                "bundle",
+                "tree-shaking",
+                "rerender",
+                "memo",
+                "useMemo",
+                "nextjs",
+                "next.js",
+              ],
+            },
+            {
+              name: "component-architecture.md",
+              description:
+                "React component architecture — composition, compound components, state management, React 19 patterns",
+              keywords: [
+                "component",
+                "composition",
+                "compound",
+                "architecture",
+                "prop",
+                "react19",
+                "forwardRef",
+              ],
+            },
+            {
+              name: "accessibility.md",
+              description:
+                "Accessibility and web interface guidelines — ARIA, focus, forms, animation, typography, dark mode, i18n",
+              keywords: [
+                "accessibility",
+                "a11y",
+                "aria",
+                "focus",
+                "form",
+                "keyboard",
+                "dark-mode",
+                "i18n",
+                "typography",
+                "ux",
+                "ui",
+              ],
+            },
+            {
               name: "feature-flags.md",
               description:
                 "Feature flag lifecycle — create, develop, test, roll out, clean up",
