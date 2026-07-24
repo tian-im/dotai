@@ -135,6 +135,45 @@ cannot.
 
 ---
 
+## Receiving code review
+
+This file covers giving reviews. For guidance on *receiving* review feedback
+— how to respond with technical rigour, handle unclear feedback, push back
+when appropriate, and avoid performative agreement — see the separate
+`.ai/receiving-review.md` file.
+
+Key principles when receiving feedback:
+- Verify before implementing; don't assume the reviewer is always right
+- Push back with technical reasoning when feedback is incorrect
+- No performative agreement ("You're absolutely right!")
+- Clarify all unclear items before implementing any of them
+
+---
+
+## Rationalization table for reviewers
+
+| Excuse | Reality |
+|--------|---------|
+| "I'll review the diff myself instead of dispatching a reviewer" | Reviewing the diff inline burns the context window you need for driving work. Dispatch a reviewer. |
+| "Skip review because it's simple" | Simple changes have simple bugs. Review still applies. |
+| "Ignore this Critical issue, it's an edge case" | Critical issues block merging by definition. Fix them. |
+| "I'll approve with minor blockers and trust the author" | Do not approve with unresolved blockers. Request changes or fix them. |
+| "The author will fix this later" | If it's worth mentioning, it's worth blocking on — or it's a nitpick. Don't defer. |
+
+---
+
+## Red Flags for reviewers
+
+- Approving with unresolved blockers
+- Nitpicking without also approving (if no blockers found)
+- Skipping review because "it's urgent"
+- Piling on suggestions after finding a blocker (fix the blocker first)
+- Using vague or non-actionable feedback ("this could be better")
+
+**All of these mean: stop and re-read the review methodology above.**
+
+---
+
 ## Security-sensitive changes
 
 Changes touching any of the following require extra scrutiny:

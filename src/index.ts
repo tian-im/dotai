@@ -69,6 +69,76 @@ export const CodingPrinciplesPlugin: Plugin = async (_input) => {
           // All available principles
           const allPrinciples = [
             {
+              name: "debugging.md",
+              description:
+                "Systematic debugging — 4-phase root cause investigation, hypothesis testing, the 3-fix rule",
+              keywords: [
+                "debug",
+                "debugging",
+                "bug",
+                "root cause",
+                "fix",
+                "error",
+                "investigation",
+                "troubleshooting",
+              ],
+            },
+            {
+              name: "verification.md",
+              description:
+                "Verification before completion — evidence before claims, gate function, running verification commands",
+              keywords: [
+                "verify",
+                "verification",
+                "completion",
+                "done",
+                "evidence",
+                "check",
+                "confirm",
+              ],
+            },
+            {
+              name: "design.md",
+              description:
+                "Design before implementation — explore, clarify, propose, present, approve before writing code",
+              keywords: [
+                "design",
+                "architecture",
+                "approach",
+                "planning",
+                "spec",
+                "brainstorm",
+                "approval",
+              ],
+            },
+            {
+              name: "planning.md",
+              description:
+                "Implementation planning — decomposing designs into bite-sized tasks, file structure, no-placeholders rule",
+              keywords: [
+                "plan",
+                "planning",
+                "task",
+                "decomposition",
+                "implementation",
+                "step",
+              ],
+            },
+            {
+              name: "receiving-review.md",
+              description:
+                "Receiving code review feedback — technical evaluation, push back, YAGNI check, no performative agreement",
+              keywords: [
+                "review",
+                "feedback",
+                "cr",
+                "code-review",
+                "receiving",
+                "push back",
+                "yagni",
+              ],
+            },
+            {
               name: "git.md",
               description: "Git workflow, commits, branch naming, changelogs",
               keywords: [

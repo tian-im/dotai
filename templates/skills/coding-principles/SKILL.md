@@ -12,16 +12,28 @@ first group.
 
 ---
 
+**IMPORTANT — process skills take priority over domain skills:**
+When multiple groups apply, load process skills first (debugging, design,
+verification) — they set the approach — then domain skills (security, API
+design, testing) carry it out.
+
 **Workflow:**
 - **Git, commits, or branches**: Read .ai/git.md
 - **Code review or giving feedback**: Read .ai/code-review.md
+- **Receiving code review feedback**: Read .ai/receiving-review.md
 - **Pull requests or merge requests**: Read .ai/pull-requests.md
+- **Implementation planning**: Read .ai/planning.md
+
+**Process / Methodology:**
+- **Design before implementation — any creative or feature work**: Read .ai/design.md
+- **Debugging bugs, test failures, or unexpected behaviour**: Read .ai/debugging.md
+- **Verifying work before claiming completion**: Read .ai/verification.md
 
 **Security:**
 - **Secure coding, vulnerabilities, authentication, data protection**: Read .ai/security.md
 
 **Testing:**
-- **Testing patterns, best practices, test types**: Read .ai/testing.md
+- **Testing patterns, TDD, best practices, test types**: Read .ai/testing.md
 
 **Documentation:**
 - **Documentation style, completeness, changelogs**: Read .ai/documentation.md

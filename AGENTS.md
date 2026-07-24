@@ -24,6 +24,11 @@ dotai/
 │   │   ├── git.md
 │   │   ├── code-review.md
 │   │   ├── pull-requests.md
+│   │   ├── receiving-review.md
+│   │   ├── design.md
+│   │   ├── debugging.md
+│   │   ├── verification.md
+│   │   ├── planning.md
 │   │   ├── security.md
 │   │   ├── testing.md
 │   │   ├── documentation.md
@@ -167,7 +172,135 @@ cat opencode.json
 
 ---
 
-## OpenCode documentation references
+## How to extract from Superpowers
+
+Some of this plugin's `.ai/` templates (debugging, verification, design,
+planning, receiving-review, and TDD patterns in testing.md) are adapted from
+**[obra/superpowers](https://github.com/obra/superpowers)**, an agentic skills
+framework and development methodology. When Superpowers updates its skills,
+follow this process to extract and adapt them.
+
+### Step 1: Identify Superpowers skills to monitor
+
+Superpowers' skills library is the primary source. Monitor these directories:
+
+| Source | What to look for |
+|--------|-----------------|
+| [Superpowers skills/](https://github.com/obra/superpowers/tree/main/skills) | Skill directories — each contains a `SKILL.md` with a complete methodology |
+| [Superpowers README](https://github.com/obra/superpowers) | Release notes and skill summaries |
+| [Superpowers releases](https://github.com/obra/superpowers/releases) | Versioned releases with changelogs |
+
+Key skills currently adapted into dotai:
+
+| Superpowers skill | dotai file |
+|------------------|------------|
+| `systematic-debugging` | `debugging.md` |
+| `verification-before-completion` | `verification.md` |
+| `brainstorming` | `design.md` (lightweight adaptation) |
+| `writing-plans` | `planning.md` (lightweight adaptation) |
+| `receiving-code-review` | `receiving-review.md` |
+| `test-driven-development` | Patterns in `testing.md` (TDD cycle, rationalization table, red flags) |
+| `requesting-code-review` | Patterns in `code-review.md` (rationalization table, red flags) |
+
+### Step 2: Fetch and diff
+
+```bash
+# Clone or fetch the latest Superpowers source
+git clone https://github.com/obra/superpowers.git /tmp/superpowers-source
+
+# Or if already cloned, pull latest
+cd /tmp/superpowers-source && git pull origin main
+
+# Compare with what we have
+ls skills/   # Superpowers' skill directories
+```
+
+### Step 3: Map Superpowers conventions to generic principles
+
+Superpowers skills are tailored to its own workflow philosophy and agent
+harness. When extracting, **generalize** them:
+
+| Superpowers-specific | Generic equivalent |
+|----------------------|-------------------|
+| References to "human partner" | "team", "reviewer", or "you" as appropriate |
+| Subagent dispatch templates | General task decomposition principles |
+| Harness-specific tool mappings | Tool-agnostic principles |
+| Visual companion feature | Omit — too specific to Superpowers |
+| Script-driven review packages | General code review methodology |
+| Fix-loop with 5-round breaker | Omit — too specific; keep the core "3-fix rule" instead |
+
+**Rule of thumb**: Extract the *methodology* and *principles*, not the
+infrastructure. Superpowers' implementation details (scripts, hooks, review
+packages, SDD ledgers) belong to its plugin — dotai extracts the thinking
+patterns that make the methodology effective.
+
+### Step 4: Update template files
+
+Once you've identified new or changed skills:
+
+1. **Create or edit the relevant file** in `templates/dot-ai/`
+   - For new principles, create a new `.md` file
+   - For enhanced patterns, update the existing `.md` file
+2. **Update the routing skill** at `templates/skills/coding-principles/SKILL.md`
+3. **Update the plugin index** at `src/index.ts` (add entries to `allPrinciples`)
+4. **Update the setup script** at `src/setup.ts` (add to `AI_FILES` array)
+5. **Update this AGENTS.md** if the extraction strategy changes
+
+### Step 5: Verify consistency
+
+- All `.ai/` files should be referenced in `src/setup.ts:AI_FILES`
+- All `.ai/` files should have a corresponding entry in `src/index.ts:allPrinciples`
+- The routing skill should list all available `.ai/` files
+
+### Step 6: Test the scaffold
+
+```bash
+# Create a temp directory
+mkdir -p /tmp/test-scaffold && cd /tmp/test-scaffold
+
+# Run setup
+node /path/to/dotai/dist/cli.js setup
+
+# Verify the scaffolded structure
+ls .ai/
+grep -c "debugging\|verification\|design\|planning\|receiving-review" .ai/*.md
+
+# Run tests
+cd /path/to/dotai && yarn test
+```
+
+### Step 7: Adapt structural patterns
+
+Beyond individual skills, Superpowers uses several structural patterns worth
+adopting when they prove effective:
+
+| Superpowers pattern | dotai equivalent |
+|---------------------|------------------|
+| **Iron Law** — non-negotiable rule at the top | Used in `testing.md`, `debugging.md`, `verification.md`, `design.md` |
+| **Rationalization tables** — mapping excuses to reality | Used in `testing.md`, `debugging.md`, `verification.md`, `code-review.md` |
+| **Red Flags lists** — "STOP and start over" indicators | Used in `testing.md`, `debugging.md`, `verification.md`, `code-review.md` |
+| **Verification checklists** — concrete completion criteria | Used in `testing.md`, `debugging.md`, `design.md` |
+| **Flowchart decision diagrams** — for non-obvious choices | Not yet adopted (consider for routing or when-to-use logic) |
+| **HARD-GATE markers** — explicit non-negotiable gates | Used in `design.md`, implied in Iron Laws elsewhere |
+
+When Superpowers adds or improves any of these structural patterns, evaluate
+whether to adopt them in dotai's files.
+
+---
+
+## Source selection guide
+
+When deciding whether to extract from GitLab AI configuration vs. Superpowers
+for a new principle:
+
+| Question | Source |
+|----------|--------|
+| Does it cover a *domain standard* (security, API design, testing)? | **GitLab** — GitLab's config is domain-specific principle content |
+| Does it cover a *development methodology* (debugging, planning, TDD)? | **Superpowers** — Superpowers is a workflow/methodology system |
+| Does it cover a *review process*? | **Both** — GitLab for PR workflow principles, Superpowers for review reception and TDD review methodology |
+| Is it a *structural pattern* (Iron Laws, rationalization tables)? | **Superpowers** — these are Superpowers' innovations |
+
+---
 
 These OpenCode docs sections are relevant to this project:
 
@@ -322,7 +455,7 @@ agent MUST check whether **this file (AGENTS.md)** needs updating:
 - [ ] **New dependencies added?** Update the Dependency management table
 - [ ] **Architecture changed?** Update the Architecture overview section
 - [ ] **Extraction workflow changed?** Update the "How to extract from GitLab AI
-      configuration" section
+      configuration" and/or "How to extract from Superpowers" sections
 - [ ] **New commands needed?** Update the allowed bash permissions in
       `opencode.json`
 - [ ] **Test setup changed?** Update the Testing section
