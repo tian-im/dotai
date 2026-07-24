@@ -107,4 +107,14 @@ describe("setup main CLI", () => {
 
     expect(out.length).toBe(0);
   });
+
+  it("parses --with-ui-ux flag", async () => {
+    vi.resetModules();
+    process.argv = ["node", "test", "--with-ui-ux", "--quiet"];
+
+    await import("./setup.js");
+
+    // --quiet suppresses output, so out should be empty (no crash)
+    expect(out.length).toBe(0);
+  });
 });

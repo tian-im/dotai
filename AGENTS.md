@@ -413,6 +413,68 @@ opencode plugin opencode-rules@latest --global
 
 ---
 
+## Recommended companion: ui-ux-pro-max-skill
+
+**[nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)**
+is a design intelligence skill for AI coding assistants. It provides **84 UI styles,
+192 colour palettes, 74 font pairings, and 161 industry-specific reasoning rules**
+for building professional UI/UX across any framework. It complements this plugin by
+adding design system generation and UI/UX best practices alongside coding principles.
+
+### How they work together
+
+| Layer | dotai (this plugin) | ui-ux-pro-max-skill (companion) |
+|-------|-------------------|--------------------------------|
+| **Domain** | Coding methodology (TDD, debugging, review, security) | UI/UX design intelligence (styles, colours, typography, patterns) |
+| **Delivery** | Static `.ai/` files + routing skill | Skill with searchable database (`scripts/search.py`) |
+| **Scope** | Project-level, scaffolded by `setup` CLI | Per-project (`.opencode/skills/ui-ux-pro-max/`) via `uipro` CLI |
+| **Stack coverage** | Language skills (Ruby, TS, Python, Go) | 22 tech stacks (React, Vue, Svelte, SwiftUI, Flutter, etc.) |
+
+### When to use ui-ux-pro-max-skill alongside dotai
+
+- **dotai** provides the coding methodology and review principles (debugging.md,
+  testing.md, security.md, etc.).
+- **ui-ux-pro-max** provides design system generation — colours, typography, UI
+  styles, and stack-specific guidelines — for when you're building anything
+  with a user interface.
+
+### Installation
+
+```bash
+# Install dotai (provides coding methodology)
+npx opencode-coding-principles setup
+
+# Also install ui-ux-pro-max for UI/UX design intelligence
+npx ui-ux-pro-max-cli init --ai opencode
+```
+
+Or in a single step with the `--with-ui-ux` flag (requires `ui-ux-pro-max-cli`
+to be installed):
+
+```bash
+npx opencode-coding-principles setup --with-ui-ux
+```
+
+### Example: dotai + ui-ux-pro-max-skill working together
+
+After both are installed, your `.opencode/skills/` will contain both skills:
+
+```
+.opencode/skills/
+├── coding-principles/    # Routing skill for coding methodology
+│   └── SKILL.md
+└── ui-ux-pro-max/        # UI/UX design intelligence skill
+    ├── SKILL.md
+    ├── data/             # Product types, styles, palettes, typography
+    └── scripts/          # BM25 search engine + design system generator
+```
+
+The agent automatically routes to the right skill based on your task:
+- Planning a feature? → `coding-principles` routes to `.ai/planning.md`
+- Building a landing page? → `ui-ux-pro-max` generates a complete design system
+
+---
+
 ## Source selection guide
 
 When deciding whether to extract from GitLab AI configuration vs. Superpowers
@@ -426,6 +488,7 @@ vs. Vercel agent skills for a new principle:
 | Is it a *structural pattern* (Iron Laws, rationalization tables)? | **Superpowers** — these are Superpowers' innovations |
 | Does it cover *React/component performance* (waterfalls, bundle size, composition)? | **Vercel** — Vercel Engineering maintains comprehensive React/Next.js performance rules |
 | Does it cover *accessibility / web UI audit* (ARIA, focus, forms, dark mode)? | **Vercel** — Vercel's web-interface-guidelines provide 100+ audit rules |
+| Does it cover *design system generation / UI/UX intelligence* (styles, colours, typography, product-specific reasoning)? | **nextlevelbuilder/ui-ux-pro-max-skill** — UI/UX design skill with searchable database and BM25 design system generator |
 | Does it cover *dynamic, conditional rule injection* (context-aware snippets)? | **frap129/opencode-rules** — a separate plugin for dynamic rule injection |
 | Does it cover *Ruby/Rails language conventions* (idioms, OOP, performance)? | **superpowers-ruby** (lucianghinda) — Ruby 3.x+ idioms, Sandi Metz rules, error handling |
 | Does it cover *Rails framework conventions* (models, controllers, migrations, testing)? | **superpowers-rails** (fryga-io) — convention skills for every Rails layer |

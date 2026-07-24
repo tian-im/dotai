@@ -127,6 +127,7 @@ export interface SetupOptions {
   projectDir: string;
   languages?: string[];
   quiet?: boolean;
+  withUiUx?: boolean;
 }
 
 export async function scaffold(options: SetupOptions): Promise<void> {
@@ -177,7 +178,26 @@ export async function scaffold(options: SetupOptions): Promise<void> {
     log(`  🗣  Language skills: ${languages.join(", ")}`);
   }
 
-  // ── 4. Create custom agents ───────────────────────────────────────
+  // ── 4. Install ui-ux-pro-max skill (optional) ────────────────────
+  if (options.withUiUx) {
+    log("  🎨 Installing ui-ux-pro-max design skill...");
+    try {
+      const { execSync } = await import("node:child_process");
+      execSync("npx ui-ux-pro-max-cli init --ai opencode", {
+        cwd: projectDir,
+        stdio: quiet ? "ignore" : "inherit",
+        timeout: 120_000,
+      });
+      log("    → ui-ux-pro-max skill installed in .opencode/skills/ui-ux-pro-max/");
+    } catch {
+      log(
+        "  ⚠  Could not install ui-ux-pro-max. Is `ui-ux-pro-max-cli` installed?\n" +
+          "       Install it manually: `npx ui-ux-pro-max-cli init --ai opencode`"
+      );
+    }
+  }
+
+  // ── 5. Create custom agents ───────────────────────────────────────
   log("  🤖 Creating custom agents...");
   mkdirSync(join(projectDir, ".opencode", "agents"), { recursive: true });
   for (const agentFile of AGENT_FILES) {
@@ -189,7 +209,7 @@ export async function scaffold(options: SetupOptions): Promise<void> {
     }
   }
 
-  // ── 5. Update opencode.json ──────────────────────────────────────
+  // ── 6. Update opencode.json ──────────────────────────────────────
   log("  ⚙  Updating opencode.json...");
   const configPath = join(projectDir, "opencode.json");
   const existing = readIfExists(configPath);
@@ -264,6 +284,9 @@ export async function scaffold(options: SetupOptions): Promise<void> {
   log("   What was installed:");
   log("   - .ai/             — modular instruction files");
   log("   - .opencode/skills/ — coding principles + language skills");
+  if (options.withUiUx) {
+    log("   - .opencode/skills/ — ui-ux-pro-max design skill");
+  }
   log("   - .opencode/agents/ — custom agents");
   log("   - opencode.json    — plugin + instructions + permissions");
   log("");
@@ -280,6 +303,7 @@ async function main() {
   const projectDir = process.cwd();
   const explicitLanguages: string[] = [];
   let quiet = false;
+  let withUiUx = false;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--lang" && args[i + 1]) {
@@ -288,6 +312,9 @@ async function main() {
     }
     if (args[i] === "--quiet" || args[i] === "-q") {
       quiet = true;
+    }
+    if (args[i] === "--with-ui-ux") {
+      withUiUx = true;
     }
     if (args[i] === "--help" || args[i] === "-h") {
       console.log(`
@@ -302,12 +329,15 @@ Options:
   --lang <lang>  Explicitly install a language skill (ruby, typescript,
                  python, go). Can be specified multiple times.
                  Auto-detected from project files if omitted.
+  --with-ui-ux   Also install the ui-ux-pro-max design intelligence skill
+                 (requires npx access to ui-ux-pro-max-cli).
   --quiet, -q    Suppress informational output
   --help, -h     Show this help
 
 Examples:
   npx opencode-coding-principles setup
   npx opencode-coding-principles setup --lang ruby --lang typescript
+  npx opencode-coding-principles setup --with-ui-ux
 `);
       process.exit(0);
     }
@@ -317,6 +347,7 @@ Examples:
     projectDir,
     languages: explicitLanguages.length > 0 ? explicitLanguages : undefined,
     quiet,
+    withUiUx,
   });
 }
 
