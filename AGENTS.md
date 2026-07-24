@@ -427,6 +427,89 @@ vs. Vercel agent skills for a new principle:
 | Does it cover *React/component performance* (waterfalls, bundle size, composition)? | **Vercel** — Vercel Engineering maintains comprehensive React/Next.js performance rules |
 | Does it cover *accessibility / web UI audit* (ARIA, focus, forms, dark mode)? | **Vercel** — Vercel's web-interface-guidelines provide 100+ audit rules |
 | Does it cover *dynamic, conditional rule injection* (context-aware snippets)? | **frap129/opencode-rules** — a separate plugin for dynamic rule injection |
+| Does it cover *Ruby/Rails language conventions* (idioms, OOP, performance)? | **superpowers-ruby** (lucianghinda) — Ruby 3.x+ idioms, Sandi Metz rules, error handling |
+| Does it cover *Rails framework conventions* (models, controllers, migrations, testing)? | **superpowers-rails** (fryga-io) — convention skills for every Rails layer |
+| Does it cover *Rails security auditing* (Brakeman, code smells)? | **thoughtbot/rails-audit-thoughtbot** — comprehensive Rails audit methodology |
+| Does it cover *Rails consulting workflows* (standup, hard-news, socratic review)? | **thoughtbot/rails-consultant** — client communication and development process skills |
+
+---
+
+## How to extract from Ruby/Rails community skills
+
+The `language/ruby/SKILL.md` file draws from several community skill repositories.
+When these sources update, follow this process to extract and adapt changes.
+
+### Sources to monitor
+
+| Source | What it contributes |
+|--------|-------------------|
+| [lucianghinda/superpowers-ruby](https://github.com/lucianghinda/superpowers-ruby) | Ruby 3.x+ idioms, error handling (Weirich convention, result objects, exception hierarchies), performance idioms, method ordering (stepdown layout), modern Ruby features (pattern matching, Data.define, endless methods) |
+| [fryga-io/superpowers-rails](https://github.com/fryga-io/superpowers-rails) | Rails convention skills — models (clean interfaces, state records over booleans), controllers (Pundit authorization, CRUD for state transitions), migrations (safe operations, strong types), testing (spec types, system spec discipline) |
+| [obra/superpowers](https://github.com/obra/superpowers) | Sandi Metz's 4 rules (classes ≤ 100 lines, methods ≤ 5 lines, ≤ 4 parameters, controllers instantiate 1 object) |
+| [thoughtbot/rails-audit-thoughtbot](https://github.com/thoughtbot/rails-audit-thoughtbot) | Rails audit patterns — Brakeman security scanning, PORO patterns, code smell detection, testing coverage methodology |
+| [thoughtbot/rails-consultant](https://github.com/thoughtbot/rails-consultant) | Consulting-oriented skills — `/slice` (full-stack feature slicing), `/socratic-review`, outside-in TDD for Rails |
+
+### Step 1: Fetch and diff
+
+```bash
+# Clone superpowers-ruby for Ruby language updates
+git clone https://github.com/lucianghinda/superpowers-ruby.git /tmp/superpowers-ruby
+
+# Clone superpowers-rails for Rails convention updates
+git clone https://github.com/fryga-io/superpowers-rails.git /tmp/superpowers-rails
+
+# Compare relevant skills
+cat /tmp/superpowers-ruby/skills/ruby/SKILL.md
+cat /tmp/superpowers-ruby/skills/sandi-metz-rules/SKILL.md
+cat /tmp/superpowers-rails/skills/rails-model-conventions/SKILL.md
+cat /tmp/superpowers-rails/skills/rails-controller-conventions/SKILL.md
+cat /tmp/superpowers-rails/skills/rails-testing-conventions/SKILL.md
+cat /tmp/superpowers-rails/skills/rails-migration-conventions/SKILL.md
+```
+
+### Step 2: Map conventions to dotai's format
+
+| Source-specific | dotai equivalent |
+|----------------|------------------|
+| `skills/ruby/` (superpowers-ruby) | `language/ruby/SKILL.md` — Ruby Core Language section |
+| `skills/sandi-metz-rules/` (superpowers) | `language/ruby/SKILL.md` — OOP Design section |
+| `skills/rails-*-conventions/` (superpowers-rails) | `language/ruby/SKILL.md` — Rails sections (Models, Controllers, Migrations, Testing) |
+| `references/` (rails-audit-thoughtbot) | `language/ruby/SKILL.md` — Rails Security (Brakeman) section |
+| `skills/ruby-commit-message/` (superpowers-ruby) | `.ai/git.md` — could supplement commit message conventions |
+| `skills/brakeman/` (superpowers-ruby) | `language/ruby/SKILL.md` — Rails Security (Brakeman) section |
+
+### Step 3: Update the Ruby language skill
+
+The `language/ruby/SKILL.md` file is structured into these sections, each sourced from different repositories:
+
+1. **Ruby Core Language** — Style, modern 3.x+ features, error handling, performance, method ordering → sourced from superpowers-ruby
+2. **OOP Design (Sandi Metz Rules)** — The 4 rules, prioritization, static analysis tools → sourced from superpowers
+3. **Rails — Models** — Clean interfaces, state records, concerns, guidelines → sourced from superpowers-rails
+4. **Rails — Controllers** — Thin controllers, Pundit authorization, state record routing → sourced from superpowers-rails
+5. **Rails — Migrations** — Safe operations, indexing, strong types, dangerous operations → sourced from superpowers-rails
+6. **Rails — Testing (RSpec)** — Spec types, factory rules, system spec discipline → sourced from superpowers-rails
+7. **Rails — Security (Brakeman)** — Scanning commands, CI/CD integration, best practices → sourced from superpowers-ruby + rails-audit-thoughtbot
+8. **Background Jobs** — Idempotency, argument hygiene, queue management → preserved from original
+9. **Quick Reference** — Do/Don't table for all sections
+
+### Step 4: Update routing skill
+
+After updating `language/ruby/SKILL.md`, update the `templates/skills/coding-principles/SKILL.md` description to reflect the enriched coverage:
+
+```
+- **Ruby / Rails**: Use skill `ruby` for Ruby 3.x+ idioms, Rails conventions (models, controllers, migrations, testing), OOP design (Sandi Metz rules), and security scanning (Brakeman)
+```
+
+### Step 5: Verify
+
+```bash
+# Verify the skill is valid
+grep -c "^###\|^##\|^# " language/ruby/SKILL.md
+
+# Verify it still scaffolds correctly
+# The setup.ts copies language/<lang>/ → .opencode/skills/<lang>/
+# No changes needed to setup.ts for language skill updates
+```
 
 ---
 

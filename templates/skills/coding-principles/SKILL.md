@@ -61,7 +61,7 @@ design, testing) carry it out.
 If a language-specific skill is available (loaded as a separate skill by the
 opencode agent), also load it when working in that language:
 
-- **Ruby / Rails**: Use skill `ruby` for Ruby and Rails patterns
+- **Ruby / Rails**: Use skill `ruby` for Ruby 3.x+ idioms, Rails conventions (models, controllers, migrations, testing), OOP design (Sandi Metz rules), and security scanning (Brakeman)
 - **TypeScript / JavaScript**: Use skill `typescript` for TS/JS patterns
 - **Python**: Use skill `python` for Python patterns
 - **Go**: Use skill `go` for Go patterns
