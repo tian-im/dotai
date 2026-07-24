@@ -18,12 +18,8 @@
       "git diff*": "allow",
       "git log*": "allow",
       "git status*": "allow",
-      "yarn install": "allow",
-      "yarn build": "allow",
-      "yarn dev": "allow",
-      "yarn upgrade": "allow",
-      "yarn tsc*": "allow",
-      "npm view *": "allow",
+      "yarn *": "allow",
+      "npm *": "allow",
       "./node_modules/.bin/tsc*": "allow",
       "grep *": "allow"
     }

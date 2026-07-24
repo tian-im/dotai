@@ -3,6 +3,12 @@ import { mkdtempSync, rmSync, existsSync, readFileSync, readdirSync } from "node
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
+// Mock child_process for ui-ux-pro-max tests. execSync is only called dynamically
+// inside scaffold() when withUiUx is true, so this won't affect other tests.
+vi.mock("node:child_process", () => ({
+  execSync: vi.fn(),
+}));
+
 // ── Module-level mocks to survive main() on import ────────────────────
 // We set argv to --help so main() shows help + calls process.exit(0)
 // (mocked to do nothing) instead of calling scaffold() on the real project.
@@ -314,7 +320,39 @@ describe("scaffold", () => {
     expect(calls.some((c: string) => c.includes("No language detected"))).toBe(true);
   });
 
-  it("handles non-existent projectDir gracefully (covers detectLanguages catch)", async () => {
+  it("does not attempt to install ui-ux-pro-max when withUiUx is not set", async () => {
+  const { execSync } = await import("node:child_process");
+
+  await scaffold({ projectDir: tmpDir });
+
+  expect(vi.mocked(execSync)).not.toHaveBeenCalled();
+});
+
+it("attempts to install ui-ux-pro-max when withUiUx is true", async () => {
+  const { execSync } = await import("node:child_process");
+  vi.mocked(execSync).mockReturnValue(Buffer.from(""));
+
+  await scaffold({ projectDir: tmpDir, withUiUx: true });
+
+  expect(vi.mocked(execSync)).toHaveBeenCalledWith(
+    "npx ui-ux-pro-max-cli init --ai opencode",
+    expect.objectContaining({ cwd: tmpDir, timeout: 120_000 })
+  );
+});
+
+it("gracefully handles uipro CLI not being installed", async () => {
+  const { execSync } = await import("node:child_process");
+  vi.mocked(execSync).mockImplementation(() => {
+    throw new Error("Command failed: npx ui-ux-pro-max-cli not found");
+  });
+
+  // Should not throw — the catch block logs a warning
+  await expect(
+    scaffold({ projectDir: tmpDir, withUiUx: true })
+  ).resolves.toBeUndefined();
+});
+
+it("handles non-existent projectDir gracefully (covers detectLanguages catch)", async () => {
     const nonExistentDir = join(tmpDir, "..", `dotai-missing-${Date.now()}`);
     // Ensure it doesn't exist
     try { rmSync(nonExistentDir, { recursive: true, force: true }); } catch {}
