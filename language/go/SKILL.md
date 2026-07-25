@@ -71,6 +71,8 @@ This skill provides Go-specific coding principles.
   statistical significance.
 - Use `fuzzing` (`FuzzXxx`) for automated edge-case discovery.
 - Profile with `go test -cpuprofile`, `-memprofile`, `-trace`.
+- **Aim for 100% line coverage** on business logic and core domain code.
+  Use `go test -cover` to measure and enforce in CI.
 
 ## HTTP servers
 

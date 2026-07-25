@@ -79,6 +79,8 @@ This skill provides Python-specific coding principles.
 - Use `syrupy` for snapshot testing (JSON, serialised output).
 - Name test files with `test_` prefix, test functions with `test_` prefix.
 - Run with `pytest -v --tb=short -x --strict-markers --cov=src` in CI.
+- **Aim for 100% line coverage** on business logic and core domain code.
+  Enforce with `--cov-fail-under=100` in CI.
 
 ## Configuration & environment
 
