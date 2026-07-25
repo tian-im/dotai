@@ -81,3 +81,5 @@ This skill provides TypeScript and JavaScript-specific coding principles.
 - Mock at the module boundary, not inside the implementation.
 - Use testing-library queries by role/text for accessible tests.
 - Avoid snapshot tests for large or frequently changing structures.
+- **Aim for 100% line coverage** on business logic and core domain code.
+  Enforce via vitest config: `lines: 100` in vitest.config.ts.

@@ -285,6 +285,8 @@ Tests verify behavior, not implementation. Real data, real objects, pristine out
 - **Pristine test output** — Capture and verify expected errors; don't let them pollute output.
 - **All failures are your responsibility** — Even pre-existing. Never ignore failing tests. Never delete a failing test — fix the root cause.
 - **System specs test through the UI** — Every user action must use Capybara interactions, not direct model/controller calls.
+- **Aim for 100% line coverage** on business logic and core domain code.
+  Use SimpleCov with `minimum_coverage 100` to enforce in CI.
 
 ### Spec Types
 
