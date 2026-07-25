@@ -47,9 +47,9 @@ export const CodingPrinciplesPlugin: Plugin = async (_input) => {
             ".rb": ["ruby", "testing"],
             ".py": ["python", "testing"],
             ".ts": ["typescript", "testing", "api-design"],
-            ".tsx": ["typescript", "testing", "documentation"],
+            ".tsx": ["typescript", "testing", "accessibility", "component-architecture"],
             ".js": ["typescript", "testing"],
-            ".jsx": ["typescript", "testing", "documentation"],
+            ".jsx": ["typescript", "testing", "accessibility", "component-architecture"],
             ".go": ["go", "testing", "performance"],
             ".md": ["documentation"],
             ".sql": ["performance", "testing"],
@@ -384,12 +384,25 @@ export const CodingPrinciplesPlugin: Plugin = async (_input) => {
           // Try to get a summary of changed files
           let changedFiles = "";
           try {
+            // Check staged changes first
             changedFiles = execSync(
-              "git --no-pager diff --name-only --cached 2>/dev/null || " +
-                "git --no-pager diff --name-only 2>/dev/null || " +
-                'echo ""',
+              "git --no-pager diff --name-only --cached",
               { encoding: "utf-8", cwd: context.directory }
             ).trim();
+            // If no staged changes, check working tree
+            if (!changedFiles) {
+              changedFiles = execSync(
+                "git --no-pager diff --name-only",
+                { encoding: "utf-8", cwd: context.directory }
+              ).trim();
+            }
+            // If still nothing, check untracked files
+            if (!changedFiles) {
+              changedFiles = execSync(
+                "git ls-files --others --exclude-standard",
+                { encoding: "utf-8", cwd: context.directory }
+              ).trim();
+            }
           } catch {
             changedFiles = "";
           }
@@ -414,8 +427,10 @@ export const CodingPrinciplesPlugin: Plugin = async (_input) => {
               /\.(rb|py|go|rs|java|php)$/i.test(f) &&
               !/spec\/|test\/|__tests__/i.test(f)
           );
-          const hasFrontend = files.some((f) =>
-            /\.(ts|tsx|js|jsx|vue|scss|css|html)$/i.test(f)
+          const hasFrontend = files.some(
+            (f) =>
+              /\.(ts|tsx|js|jsx|vue|scss|css|html)$/i.test(f) &&
+              !/spec\/|test\/|__tests__/i.test(f)
           );
           const hasMigrations = files.some((f) =>
             /migrate|migration|schema/.test(f)

@@ -89,10 +89,9 @@ describe("scaffold", () => {
     expect(config.agent["planner"]).toBeDefined();
   });
 
-  it("detects TypeScript language from package.json", async () => {
-    // Write a package.json so auto-detection picks it up
+  it("detects TypeScript language from tsconfig.json", async () => {
     const { writeFileSync } = await import("node:fs");
-    writeFileSync(join(tmpDir, "package.json"), "{}", "utf-8");
+    writeFileSync(join(tmpDir, "tsconfig.json"), "{}", "utf-8");
 
     await scaffold({ projectDir: tmpDir });
     const skillsDir = join(tmpDir, ".opencode", "skills", "typescript");
@@ -285,29 +284,7 @@ describe("scaffold", () => {
     expect(existsSync(join(tmpDir, ".opencode", "skills", "ruby", "SKILL.md"))).toBe(true);
   });
 
-  it("detects TypeScript from tsconfig.json", async () => {
-    const { writeFileSync } = await import("node:fs");
-    writeFileSync(join(tmpDir, "tsconfig.json"), "{}", "utf-8");
 
-    await scaffold({ projectDir: tmpDir });
-    expect(existsSync(join(tmpDir, ".opencode", "skills", "typescript", "SKILL.md"))).toBe(true);
-  });
-
-  it("detects TypeScript from yarn.lock", async () => {
-    const { writeFileSync } = await import("node:fs");
-    writeFileSync(join(tmpDir, "yarn.lock"), "", "utf-8");
-
-    await scaffold({ projectDir: tmpDir });
-    expect(existsSync(join(tmpDir, ".opencode", "skills", "typescript", "SKILL.md"))).toBe(true);
-  });
-
-  it("detects TypeScript from pnpm-lock.yaml", async () => {
-    const { writeFileSync } = await import("node:fs");
-    writeFileSync(join(tmpDir, "pnpm-lock.yaml"), "", "utf-8");
-
-    await scaffold({ projectDir: tmpDir });
-    expect(existsSync(join(tmpDir, ".opencode", "skills", "typescript", "SKILL.md"))).toBe(true);
-  });
 
   it("shows no-language-detected message when no indicators found", async () => {
     const logSpy = vi.spyOn(console, "log");

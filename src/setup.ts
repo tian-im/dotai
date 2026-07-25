@@ -92,15 +92,7 @@ function detectLanguages(projectDir: string): string[] {
   if (files.some((f) => f === "Gemfile" || f.endsWith(".gemspec"))) {
     detected.push("ruby");
   }
-  if (
-    files.some(
-      (f) =>
-        f === "package.json" ||
-        f === "tsconfig.json" ||
-        f === "yarn.lock" ||
-        f === "pnpm-lock.yaml"
-    )
-  ) {
+  if (files.some((f) => f === "tsconfig.json")) {
     detected.push("typescript");
   }
   if (files.some((f) => f === "go.mod")) {
@@ -309,12 +301,15 @@ async function main() {
     if (args[i] === "--lang" && args[i + 1]) {
       explicitLanguages.push(args[i + 1]);
       i++;
+      continue;
     }
     if (args[i] === "--quiet" || args[i] === "-q") {
       quiet = true;
+      continue;
     }
     if (args[i] === "--with-ui-ux") {
       withUiUx = true;
+      continue;
     }
     if (args[i] === "--help" || args[i] === "-h") {
       console.log(`
