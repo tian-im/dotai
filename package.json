@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "Generic coding principles plugin for opencode — git workflow, code review, security, testing, documentation, API design, and more. Extracted from proven patterns and adaptable to any project.",
   "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
   "main": "dist/index.js",
   "bin": {
     "opencode-coding-principles": "./dist/cli.js"
@@ -17,6 +20,7 @@
     "language/"
   ],
   "scripts": {
+    "prebuild": "mkdir -p .ai && cp -R templates/dot-ai/. .ai/",
     "build": "tsc",
     "dev": "tsc --watch",
     "test": "vitest run",

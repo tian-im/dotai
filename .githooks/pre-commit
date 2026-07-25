@@ -1,0 +1,27 @@
+#!/bin/sh
+#
+# Pre-commit hook for @dotai/opencode-coding-principles.
+# Runs before every commit to ensure code quality.
+#
+# Installed via `git config core.hooksPath .githooks`
+# (or symlinked into .git/hooks/pre-commit)
+
+set -e
+
+echo "🔍 Running pre-commit checks..."
+
+# 1. TypeScript compilation (also runs prebuild to sync .ai/)
+echo "   📦 yarn build..."
+yarn build 2>&1 || {
+    echo "❌ TypeScript compilation failed. Fix errors before committing."
+    exit 1
+}
+
+# 2. Unit tests
+echo "   🧪 yarn test..."
+yarn test 2>&1 || {
+    echo "❌ Tests failed. Fix failures before committing."
+    exit 1
+}
+
+echo "✅ All checks passed."

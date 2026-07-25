@@ -10,7 +10,7 @@ GitLab's AI configuration) into a reusable, project-agnostic package.
 | Component                  | Description                                                    |
 | -------------------------- | -------------------------------------------------------------- |
 | **Plugin**                 | Registers `principle-search` + `generate-checklist` tools      |
-| **`.ai/` instruction files** | 9 modular files: git, code-review, PRs, security, testing, docs, API design, performance, feature flags |
+| **`.ai/` instruction files** | 19 modular files: git, code-review, receiving-review, pull-requests, security, testing, debugging, design, planning, verification, documentation, API design, performance, react-performance, component-architecture, accessibility, feature-flags, principles, and more |
 | **Routing skill**          | Teaches the AI to load domain-specific principles by task type |
 | **Language skills**        | Ruby, TypeScript, Python, Go — selectively installed           |
 | **Custom agents**          | `code-reviewer` (read-only), `planner` (plan-only), `docs-writer` |
