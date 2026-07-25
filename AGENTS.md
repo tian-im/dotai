@@ -599,32 +599,40 @@ These OpenCode docs sections are relevant to this project:
 
 ## Dependency management
 
-### Current dependencies
+Dependency versions are maintained in `package.json` and locked by `yarn.lock`.
+Do not assume versions — always verify against the current state of the project.
 
-| Package | Version | Purpose |
-|---------|---------|---------|
-| `@opencode-ai/plugin` | ^1.18.4 | Plugin SDK for registering custom tools |
-| `typescript` | ^7.0.2 | TypeScript compiler (dev) |
-| `@types/node` | ^26.1.1 | Node.js type definitions (dev) |
-| `vitest` | ^4.1.10 | Test runner (dev) |
-| `@vitest/coverage-v8` | ^4.1.10 | Coverage provider (dev) |
-
-### Keeping dependencies up to date
+### Discover current dependencies
 
 ```bash
-# Check for outdated packages
-npm view @opencode-ai/plugin version   # check latest of a specific package
-npm view typescript version            # etc.
+# View all runtime + dev dependencies with their semver ranges
+node -e "const p = require('./package.json'); console.log('Runtime:', JSON.stringify(p.dependencies, null, 2)); console.log('Dev:', JSON.stringify(p.devDependencies, null, 2));"
 
-# Update within semver range
+# Check what is actually installed (resolved versions)
+yarn list --depth=0 --pattern "@opencode-ai"
+
+# Check if a specific package is outdated
+npm view <package-name> version
+
+# Check all outdated packages at once
+yarn outdated
+```
+
+### Update dependencies
+
+```bash
+# Update within semver range (respects package.json ranges)
 yarn upgrade
 
 # Update to latest (may include breaking changes)
-# Edit package.json version ranges, then:
+# First check what the latest is:
+npm view <package-name> version
+# Then edit package.json to update the range, then:
 yarn install
 
-# Verify the project still compiles
+# Verify everything still works
 yarn build
+yarn test:coverage
 ```
 
 ---
@@ -717,7 +725,7 @@ yarn dev      # tsc --watch — incremental compilation
 ## When an agent starts working on this project
 
 1. **Read this AGENTS.md first** to understand the architecture
-2. **Check `package.json`** for current dependency versions
+2. **Check `package.json`** for current dependency versions — do not assume
 3. **Run `yarn build`** to verify the project compiles
 4. **Run `yarn test`** to ensure all tests pass
 5. **Review `templates/dot-ai/`** to understand the current instruction set
@@ -736,7 +744,7 @@ agent MUST check whether **this file (AGENTS.md)** needs updating:
 ### Checklist
 
 - [ ] **New files added?** Add them to the Project Structure diagram at the top
-- [ ] **New dependencies added?** Update the Dependency management table
+- [ ] **New dependencies added?** Run `node -e "const p = require('./package.json'); console.log(JSON.stringify(p.dependencies, null, 2))"` to verify the current state
 - [ ] **Architecture changed?** Update the Architecture overview section
 - [ ] **Extraction workflow changed?** Update the "How to extract from GitLab AI
       configuration" and/or "How to extract from Superpowers" sections

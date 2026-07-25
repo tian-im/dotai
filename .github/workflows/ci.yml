@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
+        # Verify these against https://github.com/nodejs/release
+        # to ensure they are still active (non-EOL).
         node-version: [22, 24, 26]
     steps:
       - uses: actions/checkout@v4
