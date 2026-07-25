@@ -4,7 +4,7 @@
   "description": "Generic coding principles plugin for opencode — git workflow, code review, security, testing, documentation, API design, and more. Extracted from proven patterns and adaptable to any project.",
   "type": "module",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.22.2"
   },
   "main": "dist/index.js",
   "bin": {

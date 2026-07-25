@@ -13,7 +13,7 @@ agents into any project.
 dotai/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml             # CI: build + test:coverage on push/PR (Node 18/20/22)
+│   └── ci.yml             # CI: build + test:coverage on push/PR (Node 22/24)
 ├── .githooks/
 │   └── pre-commit             # Pre-commit hook — runs build + test before each commit
 ├── AGENTS.md                  # This file — entry point for AI agents
