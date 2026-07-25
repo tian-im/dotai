@@ -11,6 +11,11 @@ agents into any project.
 
 ```
 dotai/
+├── .github/
+│   └── workflows/
+│       └── ci.yml             # CI: build + test:coverage on push/PR (Node 18/20/22)
+├── .githooks/
+│   └── pre-commit             # Pre-commit hook — runs build + test before each commit
 ├── AGENTS.md                  # This file — entry point for AI agents
 ├── package.json               # npm package (@dotai/opencode-coding-principles)
 ├── yarn.lock                  # Yarn lockfile (deterministic installs)
@@ -622,13 +627,6 @@ yarn install
 yarn build
 ```
 
-### Build
-
-```bash
-yarn build    # tsc — compiles src/ → dist/
-yarn dev      # tsc --watch — incremental compilation
-```
-
 ---
 
 ## Testing
@@ -674,6 +672,18 @@ When adding new features:
 2. Use `vi.mock()` for external dependencies (file system, child_process)
 3. Use real temp directories for file-system integration tests
 4. Run `yarn test:coverage` to verify 100% line coverage
+
+### Pre-commit hook
+
+The project uses a Git pre-commit hook (`.githooks/pre-commit`) that runs
+`yarn build` and `yarn test` before every commit. Install it with:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+If the hook blocks a commit because of test failures, fix the failures first.
+Do not skip the hook — use `--no-verify` only in emergencies.
 
 ### Build
 
